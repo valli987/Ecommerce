@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @line_item %>
+
+<% if @line_item.store.image.attached? %>
+  <p>
+    <strong>Store Image:</strong><br>
+    <%= image_tag @line_item.store.image.variant(resize_to_limit: [150, 150]) %>
+  </p>
+<% else %>
+  <p>No store image available.</p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this line item", edit_line_item_path(@line_item) %> |
+  <%= link_to "Back to line items", line_items_path %>
+
+  <%= button_to "Destroy this line item", @line_item, method: :delete %>
+</div>

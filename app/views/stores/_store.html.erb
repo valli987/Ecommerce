@@ -1,0 +1,23 @@
+<div id="<%= dom_id store %>">
+  <p>
+    <strong>Sparepart name:</strong>
+    <%= store.Sparepart_Name %>
+  </p>
+
+  <p>
+    <strong>Bike model:</strong>
+    <%= store.Bike_Model %>
+  </p>
+
+  <p>
+    <strong>Year of manufacture:</strong>
+    <%= store.Year_of_Manufacture %>
+  </p>
+
+  <p>
+    <strong>Color:</strong>
+    <%= store.Color %>
+  </p>
+
+</div>
+<%= image_tag store.store_image, height: "400", width: "500" if store.store_image.attached? %>

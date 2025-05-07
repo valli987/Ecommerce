@@ -1,0 +1,17 @@
+<tr>
+  <td><%= line_item.quantity %> &times;</td>
+  <td><%= line_item.store_id %></td>
+  <td>
+    <% if line_item.store.store_image.attached? %>
+      <%= image_tag line_item.store.store_image.variant(resize_to_limit: [50, 50]) %>
+    <% else %>
+      No image, rectify this
+    <% end %>
+  </td>
+  <td class="item_price"><%= number_to_currency(line_item.total_price) %></td>
+  <td>
+    <%= button_to 'Remove', line_item_path(line_item), method: :delete,
+        data: { confirm: 'Remove this item?' },
+        class: 'btn btn-sm btn-outline-danger' %>
+  </td>
+</tr>

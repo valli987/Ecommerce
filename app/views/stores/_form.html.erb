@@ -1,0 +1,48 @@
+<%= form_with(model: store) do |form| %>
+  <% if store.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(store.errors.count, "error") %> prohibited this store from being saved:</h2>
+
+      <ul>
+        <% store.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :Sparepart_Name, style: "display: block" %>
+    <%= form.text_field :Sparepart_Name %>
+  </div>
+
+  <div>
+    <%= form.label :Bike_Model, style: "display: block" %>
+    <%= form.text_field :Bike_Model %>
+  </div>
+
+  <div>
+    <%= form.label :Year_of_Manufacture, style: "display: block" %>
+    <%= form.number_field :Year_of_Manufacture %>
+  </div>
+
+  <div>
+    <%= form.label :Color, style: "display: block" %>
+    <%= form.text_field :Color %>
+  </div>
+  <div>
+  <%= form.label :price, style: "display: block"%>
+  <%= form.number_field :price %>
+  </div>
+  <div>
+    <%= form.label :store_image %>
+    <%= form.file_field :store_image%>
+  </div>
+  
+
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

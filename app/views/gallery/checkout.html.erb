@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>Checkout</h4>
+        </div>
+        <div class="card-body">
+          <%= flash[:notice] %>
+          <h5 class="mb-4">Total Amount to be paid: <%= number_to_currency(session[:amount]) %></h5>
+
+          <%= form_with url: "/gallery/checkout", method: :post do |form| %>
+            <div class="mb-3">
+              <%= form.label :first_name, class: "form-label" %>
+              <%= form.text_field :first_name, class: "form-control", placeholder: "Enter your first name" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :last_name, class: "form-label" %>
+              <%= form.text_field :last_name, class: "form-control", placeholder: "Enter your last name" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :credit_card_no, "Credit Card Number", class: "form-label" %>
+              <%= form.text_field :credit_card_no, class: "form-control", placeholder: "1234 5678 9012 3456" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :date_of_expiry, "Date of Expiry", class: "form-label d-block" %>
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <%= select_month(Date.today, field_name: 'month', prefix: 'check', class: "form-select") %>
+                </div>
+                <div class="col-md-6">
+                  <%= select_year(Date.today, start_year: Date.today.year, end_year: 2044, field_name: 'year', prefix: 'check', class: "form-select") %>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= form.label :verification_number, class: "form-label" %>
+              <%= form.text_field :verification_number, class: "form-control", placeholder: "CVV" %>
+            </div>
+
+            <div class="text-center">
+              <%= form.submit "Pay Now", class: "btn btn-success px-5" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

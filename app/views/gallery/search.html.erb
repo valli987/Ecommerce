@@ -1,0 +1,26 @@
+<h1>Search Results</h1>
+
+<% if @search_results.present? %>
+  <table>
+    <tr>
+      <% count = 0 %>
+      <% @search_results.each do |store| %>
+        <% if (count % 3) == 0 %>
+          </tr><tr>
+        <% end %>
+        <% count += 1 %>
+        <td>
+          <%= image_tag store.store_image, height: "100", width: "100" %><br />
+          <%= store.Sparepart_Name %><br />
+          Bike Model: <%= store.Bike_Model %><br />
+          Year: <%= store.Year_of_Manufacture %><br />
+          Color: <%= store.Color %><br />
+          Price: ₹<%= store.price %><br />
+          <%= button_to 'Add to Cart', line_items_path(store_id: store.id) %>
+        </td>
+      <% end %>
+    </tr>
+  </table>
+<% else %>
+  <p>No search results found.</p>
+<% end %>

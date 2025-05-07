@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  Sparepart_Name: MyString
+  Bike_Model: MyString
+  Year_of_Manufacture: 1
+  Color: MyString
+
+two:
+  Sparepart_Name: MyString
+  Bike_Model: MyString
+  Year_of_Manufacture: 1
+  Color: MyString

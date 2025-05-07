@@ -1,0 +1,47 @@
+<% unless cart.line_items.empty? %>
+  <div class="cart-background" style="background: url('/assets/bikeimg.jpg') no-repeat center center; background-size: cover; padding: 50px 0;">
+    <div class="container bg-white bg-opacity p-4 rounded" style="background: rgba(500, 500, 500, 0.9);">
+      <h2 class="mb-4">Your Cart</h2>
+
+      <table class="table table-bordered table-striped">
+        <thead class="thead-light">
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render(cart.line_items) %>
+          <tr>
+            <td colspan="2" class="text-end fw-bold">Total</td>
+            <td class="fw-bold"><%= number_to_currency(cart.total_price) %></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <% session[:amount] = cart.total_price %>
+
+      <div class="mb-3">
+        <%= button_to 'Empty Cart', destroy_all_cart_path(cart), method: :delete, data: { confirm: 'Are you sure?' }, class: "btn btn-danger" %>
+      </div>
+
+      <div class="mb-3">
+        <%= link_to "Continue Shopping", { controller: "gallery", action: "index" }, class: "btn btn-secondary" %>
+      </div>
+
+      <div>
+        <% if user_signed_in? %>
+          <%= link_to "Checkout", gallery_checkout_path, class: "btn btn-success" %>
+        <% else %>
+          <%= link_to "Checkout", new_user_session_path, class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="container mt-5">
+    <div class="alert alert-info">Your cart is empty.</div>
+    <%= link_to "Continue Shopping", { controller: "gallery", action: "index" }, class: "btn btn-primary" %>
+  </div>
+<% end %>
